@@ -116,9 +116,20 @@ jobs:
               with:
                 fetch-depth: 0
 
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: '22'
+
+            - name: Get Node.js executable path
+              id: node
+              run: echo "path=$(command -v node)" >> "$GITHUB_OUTPUT"
+
             - name: SonarQube Scan
               continue-on-error: true
               uses: SonarSource/sonarqube-scan-action@v8.4.0
+              with:
+                args: -Dsonar.nodejs.executable=${{ steps.node.outputs.path }}
               env:
                 SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
                 SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
